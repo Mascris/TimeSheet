@@ -1,0 +1,330 @@
+================================================================================
+TIMESHEET APP - SETUP CHECKLIST
+Print this and check off each step as you go!
+================================================================================
+
+PRE-SETUP CHECKLIST
+===================
+
+[ ] Do you have ~500MB free space on your computer?
+[ ] Can you download and install software?
+[ ] Do you have administrator access to your computer?
+
+If NO to any of these, you'll need help!
+If YES, proceed to software installation.
+
+================================================================================
+STEP 1: INSTALL REQUIRED SOFTWARE
+===================
+
+This takes about 15 minutes total.
+
+[ ] Node.js Installation:
+    [ ] Go to https://nodejs.org/
+    [ ] Click LTS (Long Term Support)
+    [ ] Download the installer for your OS
+    [ ] Run the installer
+    [ ] Click "Next" through all screens
+    [ ] Accept default settings
+    [ ] Finish installation
+    [ ] Open terminal and run: node --version
+        (should show v18+ version number)
+
+[ ] PostgreSQL Installation:
+    [ ] Go to https://www.postgresql.org/download/
+    [ ] Choose your operating system
+    [ ] Download the installer
+    [ ] Run the installer
+    [ ] Click "Next" through all screens
+    [ ] When asked for password: use "postgres" (or remember your password)
+    [ ] Finish installation
+    [ ] Open terminal and run: psql --version
+        (should show PostgreSQL version number)
+
+Status: ___/2 completed
+
+================================================================================
+STEP 2: EXTRACT THE PROJECT
+===================
+
+[ ] Download the project ZIP file
+[ ] Right-click the ZIP file
+[ ] Select "Extract All" or use a tool like 7-Zip
+[ ] Wait for extraction to complete
+[ ] Open the extracted folder "timesheet-app"
+
+Status: ___/1 completed
+
+================================================================================
+STEP 3: OPEN TERMINAL IN PROJECT FOLDER
+===================
+
+On Windows:
+[ ] Open the project folder
+[ ] Click in the address bar at the top
+[ ] Type: cmd
+[ ] Press Enter
+[ ] Terminal opens in that folder
+
+On Mac:
+[ ] Open the project folder
+[ ] Right-click in empty space
+[ ] Select "New Terminal at Folder"
+
+On Linux:
+[ ] Open the project folder
+[ ] Right-click in empty space
+[ ] Select "Open in Terminal"
+
+Status: ___/1 completed
+
+================================================================================
+STEP 4: RUN THE SETUP (CHOOSE ONE)
+===================
+
+OPTION A: Automated Setup (Easiest)
+====================================
+
+Windows:
+[ ] In the terminal, type: start.bat
+[ ] Press Enter
+[ ] Watch it work!
+[ ] It will automatically:
+    - Check for Node.js and PostgreSQL
+    - Create the database
+    - Install dependencies
+    - Start the server
+
+Mac/Linux:
+[ ] In the terminal, type: chmod +x start.sh
+[ ] Press Enter
+[ ] Then type: ./start.sh
+[ ] Press Enter
+[ ] Watch it work!
+[ ] It will automatically:
+    - Check for Node.js and PostgreSQL
+    - Create the database
+    - Install dependencies
+    - Start the server
+
+Expected output:
+  "✅ All set! Starting development server..."
+  "🌐 Opening http://localhost:3000"
+
+Status: ___/1 completed
+
+
+OPTION B: Manual Setup (If Option A Doesn't Work)
+==================================================
+
+[ ] In the terminal, type: pnpm install
+    [ ] Wait for all dependencies to install (2-3 minutes)
+    [ ] Should end with: "done in X seconds"
+
+[ ] Then type: psql -U postgres -d timesheet -f setup.sql
+    [ ] Wait for database setup (30 seconds)
+    [ ] Should end without errors
+
+[ ] Then type: pnpm dev
+    [ ] Wait for server to start
+    [ ] Look for: "Local:   http://localhost:3000"
+
+Status: ___/3 completed
+
+================================================================================
+STEP 5: OPEN YOUR BROWSER
+===================
+
+[ ] Open your web browser (Chrome, Firefox, Safari, Edge, etc.)
+[ ] In the address bar, type: http://localhost:3000
+[ ] Press Enter
+[ ] You should see the TimeSheet login page
+
+If you see:
+  ✓ Login page with email/password fields → SUCCESS!
+  ✗ Blank white page → Check terminal for errors
+  ✗ "Cannot reach" → Check if server is still running in terminal
+
+Status: ___/1 completed
+
+================================================================================
+STEP 6: CREATE YOUR FIRST ACCOUNT
+===================
+
+[ ] Click "Sign Up" button
+[ ] Fill in:
+    [ ] Full Name (e.g., "John Smith")
+    [ ] Email (e.g., "john@example.com") - can be fake
+    [ ] Role: Select one:
+        [ ] Director (can manage missions & invoices)
+        [ ] Collaborator (can log time)
+    [ ] Password (anything, e.g., "password123")
+[ ] Click "Sign Up" button
+[ ] Wait for response
+[ ] Should say "Check your email" or redirect to success page
+
+Status: ___/1 completed
+
+================================================================================
+STEP 7: LOG IN WITH YOUR ACCOUNT
+===================
+
+[ ] Click "Log In" button (if not already on login page)
+[ ] Enter your email
+[ ] Enter your password
+[ ] Click "Log In" button
+[ ] Wait for redirect...
+[ ] Should see either:
+    - Director Dashboard (if you chose Director role)
+    - Time Tracking Interface (if you chose Collaborator role)
+
+Status: ___/1 completed
+
+================================================================================
+STEP 8: VERIFY EVERYTHING WORKS
+===================
+
+If you chose Director:
+  [ ] Click "Clients" - should show empty list
+  [ ] Click "Add Client" - form should appear
+  [ ] Click "Missions" - should show empty list
+  [ ] Click "Reports" - should show empty list
+  [ ] Click "Invoices" - should show empty list
+  Success if no errors appear!
+
+If you chose Collaborator:
+  [ ] See "My Assigned Missions" section
+  [ ] See "Time History" section
+  [ ] See date picker and mission dropdown
+  Success if page loads without errors!
+
+Status: ___/1 completed
+
+================================================================================
+STEP 9: KEEPING IT RUNNING
+===================
+
+Important Notes:
+[ ] Keep the terminal window open - that's your server
+[ ] Don't close the terminal or the app stops
+[ ] You can minimize the terminal, just don't close it
+[ ] If you close it, run "pnpm dev" again to restart
+
+To restart the server later:
+[ ] Open terminal in project folder
+[ ] Type: pnpm dev
+[ ] Press Enter
+[ ] Open http://localhost:3000
+
+Status: ___/1 completed
+
+================================================================================
+TROUBLESHOOTING CHECKLIST
+===================
+
+If something doesn't work, try these:
+
+Port 3000 Already in Use:
+[ ] Instead of "pnpm dev", run: pnpm dev -- -p 3001
+[ ] Then open http://localhost:3001
+
+Database Connection Failed:
+[ ] Make sure PostgreSQL is running
+[ ] Windows: Look for PostgreSQL in Services
+[ ] Mac: Check System Preferences > PostgreSQL
+[ ] Try: psql -U postgres -c "SELECT 1"
+
+Dependencies Installation Failed:
+[ ] Delete: node_modules folder
+[ ] Delete: pnpm-lock.yaml file
+[ ] Run: pnpm install again
+
+Still Having Issues?
+[ ] Read: INSTALL.md (has full troubleshooting)
+[ ] Read: LOCAL_SETUP.md (technical details)
+[ ] Check terminal for error messages
+
+================================================================================
+FINAL VERIFICATION CHECKLIST
+===================
+
+Before you start using the app, verify:
+
+[ ] Terminal shows: "Server running on http://localhost:3000"
+[ ] Browser loads the login page without errors
+[ ] You can sign up with an account
+[ ] You can log in with your account
+[ ] You see your role's dashboard (Director or Collaborator)
+[ ] No red error messages in browser console (press F12 to check)
+[ ] No error messages in the terminal
+
+If ALL boxes are checked: ✅ YOU'RE READY TO USE TIMESHEET!
+
+================================================================================
+NEXT STEPS
+===================
+
+Now that everything is set up:
+
+[ ] Read: START_HERE.md (5 minute overview)
+[ ] Read: COMPLETE_PACKAGE.md (full feature list)
+[ ] Explore the interface
+[ ] Try creating data (clients, missions, etc.)
+[ ] Check out the different pages
+
+You're all set! Enjoy using TimeSheet! 🚀
+
+================================================================================
+FREQUENTLY USED COMMANDS
+===================
+
+Start the app:
+  pnpm dev
+
+Stop the app:
+  Press Ctrl+C in the terminal
+
+Open database directly:
+  psql -U postgres -d timesheet
+
+Reinstall dependencies:
+  pnpm install
+
+Build for production:
+  pnpm build
+
+View database tables:
+  psql -U postgres -d timesheet -c "\dt"
+
+================================================================================
+IMPORTANT REMINDERS
+===================
+
+✓ Keep PostgreSQL running (it handles data storage)
+✓ Keep the terminal open (it runs the web server)
+✓ Keep Node.js installed (it runs JavaScript)
+✓ Don't close the terminal window
+✓ Minimize is OK, close is NOT OK
+
+Your app is only running while the terminal is open!
+
+================================================================================
+YOU'VE COMPLETED SETUP!
+===================
+
+Congratulations! You now have:
+
+✅ Complete mission management application
+✅ Time tracking system
+✅ Professional UI
+✅ Local database
+✅ User authentication
+✅ All data private on your machine
+
+Status: ___/9 main steps completed
+
+When complete, all boxes should have ☑️
+
+Good luck! 🎉
+
+================================================================================
